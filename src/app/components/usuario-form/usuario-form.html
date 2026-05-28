@@ -1,0 +1,148 @@
+<!-- usuario-form.html -->
+
+<div class="uf-page">
+  <div class="uf-card">
+
+    <h2>Cadastro de Usuário</h2>
+
+    <form [formGroup]="form">
+
+      <!-- Nome + Email lado a lado -->
+      <div class="uf-row-2">
+        <div>
+          <label class="uf-label" for="nome">Nome</label>
+          <input
+            id="nome"
+            class="uf-input"
+            [class.uf-input--error]="form.get('nome')?.invalid && form.get('nome')?.touched"
+            type="text"
+            placeholder="Nome completo"
+            formControlName="nome"
+          />
+          <span class="uf-error" *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+            Nome é obrigatório.
+          </span>
+        </div>
+        <div>
+          <label class="uf-label" for="email">E-mail</label>
+          <input
+            id="email"
+            class="uf-input"
+            [class.uf-input--error]="form.get('email')?.invalid && form.get('email')?.touched"
+            type="email"
+            placeholder="seu@email.com"
+            formControlName="email"
+          />
+          <span class="uf-error" *ngIf="form.get('email')?.touched">
+            <ng-container *ngIf="form.get('email')?.errors?.['required']">E-mail é obrigatório.</ng-container>
+            <ng-container *ngIf="form.get('email')?.errors?.['email']">E-mail inválido.</ng-container>
+          </span>
+        </div>
+      </div>
+
+      <!-- CEP -->
+      <div class="uf-field">
+        <label class="uf-label" for="cep">CEP</label>
+        <input
+          id="cep"
+          class="uf-input uf-cep-input"
+          [class.uf-input--error]="form.get('cep')?.invalid && form.get('cep')?.touched"
+          type="text"
+          placeholder="Somente números"
+          formControlName="cep"
+          maxlength="8"
+          (blur)="buscarCep()"
+        />
+        <span class="uf-error" *ngIf="form.get('cep')?.touched">
+          <ng-container *ngIf="form.get('cep')?.errors?.['required']">CEP é obrigatório.</ng-container>
+          <ng-container *ngIf="form.get('cep')?.errors?.['pattern']">CEP deve ter 8 dígitos.</ng-container>
+        </span>
+      </div>
+
+      <!-- Logradouro -->
+      <div class="uf-field">
+        <label class="uf-label" for="logradouro">Logradouro</label>
+        <input
+          id="logradouro"
+          class="uf-input"
+          [class.uf-input--error]="form.get('logradouro')?.invalid && form.get('logradouro')?.touched"
+          type="text"
+          placeholder="Preenchido pelo CEP"
+          formControlName="logradouro"
+          readonly
+        />
+        <span class="uf-error" *ngIf="form.get('logradouro')?.invalid && form.get('logradouro')?.touched">
+          Busque um CEP válido para preencher o endereço.
+        </span>
+      </div>
+
+      <!-- Bairro + Cidade + UF -->
+      <div class="uf-row-address">
+        <div>
+          <label class="uf-label" for="bairro">Bairro</label>
+          <input
+            id="bairro"
+            class="uf-input"
+            [class.uf-input--error]="form.get('bairro')?.invalid && form.get('bairro')?.touched"
+            type="text"
+            formControlName="bairro"
+            readonly
+          />
+        </div>
+        <div>
+          <label class="uf-label" for="localidade">Cidade</label>
+          <input
+            id="localidade"
+            class="uf-input"
+            [class.uf-input--error]="form.get('localidade')?.invalid && form.get('localidade')?.touched"
+            type="text"
+            formControlName="localidade"
+            readonly
+          />
+        </div>
+        <div>
+          <label class="uf-label" for="uf">UF</label>
+          <input
+            id="uf"
+            class="uf-input"
+            [class.uf-input--error]="form.get('uf')?.invalid && form.get('uf')?.touched"
+            type="text"
+            formControlName="uf"
+            readonly
+          />
+        </div>
+      </div>
+      <!-- Mensagem única para bairro/cidade/uf (todos preenchidos juntos pelo CEP) -->
+      <span class="uf-error" style="display:block; margin-top: -8px; margin-bottom: 1rem;"
+        *ngIf="(form.get('bairro')?.invalid || form.get('localidade')?.invalid || form.get('uf')?.invalid)
+               && (form.get('bairro')?.touched || form.get('localidade')?.touched || form.get('uf')?.touched)">
+        Busque um CEP válido para preencher o endereço.
+      </span>
+
+      <button class="uf-btn-save" type="button" (click)="salvarUsuario()">
+        Salvar usuário
+      </button>
+
+    </form>
+
+    <hr class="uf-divider" />
+
+    <ng-container *ngIf="usuarios.length > 0; else semUsuarios">
+      <p class="uf-list-title">Cadastrados</p>
+
+      <div class="uf-user-item" *ngFor="let usuario of usuarios; let i = index">
+        <div class="uf-avatar">{{ usuario.nome | slice:0:2 }}</div>
+        <div class="uf-user-info">
+          <p class="uf-user-name">{{ usuario.nome }}</p>
+          <p class="uf-user-meta">{{ usuario.email }} &middot; {{ usuario.localidade }}/{{ usuario.uf }}</p>
+        </div>
+        <button class="uf-btn-del" type="button" (click)="excluirUsuario(i)">Excluir</button>
+      </div>
+    </ng-container>
+
+    <ng-template #semUsuarios>
+      <p class="uf-empty">Nenhum usuário cadastrado ainda.</p>
+    </ng-template>
+
+  </div>
+</div>

@@ -1,0 +1,273 @@
+/* usuario-form.css */
+/* Funciona em conjunto com Tailwind — adicione as classes abaixo no template */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+/* ── Variáveis ────────────────────────────────────────────────────── */
+:root {
+  --uf-font: 'Plus Jakarta Sans', sans-serif;
+  --uf-bg: #f5f4f0;
+  --uf-card: #ffffff;
+  --uf-border: #e0ddd6;
+  --uf-border-light: #ece9e2;
+  --uf-input-bg: #faf9f7;
+  --uf-input-readonly: #f5f4f0;
+  --uf-text: #1a1916;
+  --uf-text-muted: #6e6b64;
+  --uf-text-hint: #9e9b94;
+  --uf-label: #9e9b94;
+  --uf-accent: #a89d7c;
+  --uf-accent-ring: rgba(168, 157, 124, 0.18);
+  --uf-btn-bg: #1a1916;
+  --uf-btn-text: #f5f4f0;
+  --uf-btn-hover: #2d2c29;
+  --uf-del-bg: #fdf1ec;
+  --uf-del-border: #f0c4b4;
+  --uf-del-text: #b05030;
+  --uf-avatar-bg: #e8e3d4;
+  --uf-avatar-text: #6e6b64;
+}
+
+/* ── Layout da página ─────────────────────────────────────────────── */
+.uf-page {
+  font-family: var(--uf-font);
+  background-color: var(--uf-bg);
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+}
+
+/* ── Card principal ───────────────────────────────────────────────── */
+.uf-card {
+  background-color: var(--uf-card);
+  border-radius: 16px;
+  border: 1px solid var(--uf-border-light);
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2rem 2rem 1.75rem;
+}
+
+/* ── Título do formulário ─────────────────────────────────────────── */
+.uf-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--uf-text);
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.3px;
+}
+
+/* ── Labels dos campos ────────────────────────────────────────────── */
+.uf-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uf-label);
+  margin-bottom: 6px;
+}
+
+/* ── Inputs ───────────────────────────────────────────────────────── */
+.uf-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--uf-border);
+  border-radius: 8px;
+  font-family: var(--uf-font);
+  font-size: 14px;
+  color: var(--uf-text);
+  background-color: var(--uf-input-bg);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.uf-input::placeholder {
+  color: var(--uf-text-hint);
+}
+
+.uf-input:focus {
+  border-color: var(--uf-accent);
+  box-shadow: 0 0 0 3px var(--uf-accent-ring);
+  background-color: var(--uf-card);
+}
+
+/* Campos preenchidos pelo ViaCEP (somente leitura) */
+.uf-input[readonly] {
+  background-color: var(--uf-input-readonly);
+  color: var(--uf-text-muted);
+  border-color: var(--uf-border-light);
+  cursor: default;
+}
+
+.uf-input[readonly]:focus {
+  box-shadow: none;
+  border-color: var(--uf-border-light);
+}
+
+/* ── Grupos de campos ─────────────────────────────────────────────── */
+.uf-field {
+  margin-bottom: 1rem;
+}
+
+/* Linha com 2 colunas iguais */
+.uf-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+/* Linha com bairro, cidade e UF */
+.uf-row-address {
+  display: grid;
+  grid-template-columns: 1fr 1fr 72px;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+/* CEP tem largura limitada */
+.uf-cep-input {
+  max-width: 160px;
+}
+
+/* ── Botão salvar ─────────────────────────────────────────────────── */
+.uf-btn-save {
+  width: 100%;
+  height: 42px;
+  background-color: var(--uf-btn-bg);
+  color: var(--uf-btn-text);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--uf-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  margin-top: 0.25rem;
+}
+
+.uf-btn-save:hover {
+  background-color: var(--uf-btn-hover);
+}
+
+.uf-btn-save:active {
+  transform: scale(0.99);
+}
+
+/* ── Divisor ──────────────────────────────────────────────────────── */
+.uf-divider {
+  border: none;
+  border-top: 1px solid var(--uf-border-light);
+  margin: 1.5rem 0;
+}
+
+/* ── Seção de lista ───────────────────────────────────────────────── */
+.uf-list-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uf-text-hint);
+  margin: 0 0 10px;
+}
+
+/* ── Item da lista ────────────────────────────────────────────────── */
+.uf-user-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--uf-input-bg);
+  border: 1px solid var(--uf-border-light);
+  margin-bottom: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.uf-user-item:hover {
+  border-color: var(--uf-border);
+}
+
+/* Avatar com iniciais */
+.uf-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--uf-avatar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--uf-avatar-text);
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.uf-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.uf-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.uf-user-meta {
+  font-size: 12px;
+  color: var(--uf-text-hint);
+  margin: 2px 0 0;
+}
+
+/* ── Botão excluir ────────────────────────────────────────────────── */
+.uf-btn-del {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--uf-del-border);
+  background-color: var(--uf-del-bg);
+  color: var(--uf-del-text);
+  font-family: var(--uf-font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.uf-btn-del:hover {
+  opacity: 0.8;
+}
+
+/* ── Input com erro ──────────────────────────────────────────────── */
+.uf-input--error {
+  border-color: #c0392b !important;
+  background-color: #fff8f8;
+}
+
+.uf-input--error:focus {
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* ── Mensagem de erro ─────────────────────────────────────────────── */
+.uf-error {
+  display: block;
+  font-size: 11px;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+/* ── Estado vazio ─────────────────────────────────────────────────── */
+.uf-empty {
+  text-align: center;
+  font-size: 13px;
+  color: var(--uf-text-hint);
+  padding: 1rem 0 0.5rem;
+}

@@ -1,3 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+/* src/styles.css */
+:root {
+  --uf-font: 'Plus Jakarta Sans', sans-serif;
+  --uf-bg: #f5f4f0;
+  --uf-card: #ffffff;
+  --uf-border: #e0ddd6;
+  --uf-border-light: #ece9e2;
+  --uf-input-bg: #faf9f7;
+  --uf-input-readonly: #f5f4f0;
+  --uf-text: #1a1916;
+  --uf-text-muted: #6e6b64;
+  --uf-text-hint: #9e9b94;
+  --uf-label: #9e9b94;
+  --uf-accent: #a89d7c;
+  --uf-accent-ring: rgba(168, 157, 124, 0.18);
+  --uf-btn-bg: #1a1916;
+  --uf-btn-text: #f5f4f0;
+  --uf-btn-hover: #2d2c29;
+  --uf-del-bg: #fdf1ec;
+  --uf-del-border: #f0c4b4;
+  --uf-del-text: #b05030;
+  --uf-avatar-bg: #e8e3d4;
+  --uf-avatar-text: #6e6b64;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');

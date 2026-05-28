@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { UsuarioFormComponent } from './components/usuario-form/usuario-form.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [UsuarioFormComponent],
+  template: `<app-usuario-form />`
 })
-export class App {
-  protected readonly title = signal('meu-projeto-angular');
-}
+export class App {}
